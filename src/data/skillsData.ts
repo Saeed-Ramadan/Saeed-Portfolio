@@ -42,6 +42,7 @@ export const skillsCategories: SkillCategory[] = [
       { name: "Firebase FCM", icon: "bxl-firebase", colorClass: "text-[#FFA000]" },
       { name: "Laravel Echo / Pusher", icon: "bx-bell", colorClass: "text-rose-400" },
       { name: "Socket.io", icon: "bx-broadcast", colorClass: "text-emerald-500" },
+      { name: "Supabase (Auth, DB, Storage)", icon: "bx-data", colorClass: "text-[#3ECF8E]" },
     ],
   },
   {
@@ -53,6 +54,20 @@ export const skillsCategories: SkillCategory[] = [
       { name: "Zod Schema Validation", icon: "bx-check-shield", colorClass: "text-blue-500" },
       { name: "Google Lighthouse (90+)", icon: "bx-tachometer", colorClass: "text-green-500" },
       { name: "Figma UI Collaboration", icon: "bxl-figma", colorClass: "text-[#F24E1E]" },
+    ],
+  },
+  {
+    titleKey: "skills.categories.ai.title",
+    subtitleKey: "skills.categories.ai.subtitle",
+    skills: [
+      { name: "Claude", icon: "bx-bot", colorClass: "text-[#D97757]" },
+      { name: "Google Antigravity", icon: "bx-planet", colorClass: "text-sky-400" },
+      { name: "GitHub Copilot", icon: "bxl-github", colorClass: "text-slate-400" },
+      { name: "OpenAI Codex", icon: "bx-terminal", colorClass: "text-emerald-400" },
+      { name: "Gemini", icon: "bx-star", colorClass: "text-indigo-400" },
+      { name: "Windsurf & Cline", icon: "bx-wind", colorClass: "text-teal-400" },
+      { name: "Prompt Engineering", icon: "bx-message-square-dots", colorClass: "text-pink-400" },
+      { name: "AI APIs in Web Apps", icon: "bx-chip", colorClass: "text-violet-400" },
     ],
   },
 ];

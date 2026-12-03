@@ -2,8 +2,8 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { LoaderPhase, UseInteractiveLoaderReturn } from "../types/loader";
 import { audioSynth } from "../utils/audioSynth";
-import avatarReadyImg from "../assets/avatar/saeed_avatar_ready.jpg";
-import avatarClickImg from "../assets/avatar/saeed_avatar_click.jpg";
+import avatarReadyImg from "../assets/avatar/saeed_avatar_ready.webp";
+import avatarClickImg from "../assets/avatar/saeed_avatar_click.webp";
 
 // RATIONALE: Decoupling complex animation timeline, image asset caching,
 // and user interaction logic from UI presentation.
@@ -50,12 +50,21 @@ export const useInteractiveLoader = (onComplete: () => void): UseInteractiveLoad
     hasTriggeredRef.current = true;
 
     // 1. Play mechanical mouse click sound & set clicking state
-    audioSynth.playMouseClick();
+    // Audio is decorative: browsers may block it without a user gesture (auto-launch), so never let it throw.
+    try {
+      audioSynth.playMouseClick();
+    } catch {
+      /* ignore */
+    }
     setPhase("clicking");
 
     // 2. Trigger holographic shockwave & portal warp
     const warpTimer = setTimeout(() => {
-      audioSynth.playWarpSurge();
+      try {
+        audioSynth.playWarpSurge();
+      } catch {
+        /* ignore */
+      }
       setPhase("revealing");
     }, 180);
 
@@ -71,7 +80,8 @@ export const useInteractiveLoader = (onComplete: () => void): UseInteractiveLoad
     };
   }, [phase, onComplete]);
 
-  // Auto-launch safety fallback: if user doesn't click after 12s of reaching 100%, trigger automatically
+  // Auto-launch: visitors (especially recruiters) should never be blocked by the intro.
+  // Clicking still launches instantly; otherwise the site opens on its own shortly after reaching 100%.
   useEffect(() => {
     if (phase !== "ready") return;
 
@@ -79,7 +89,7 @@ export const useInteractiveLoader = (onComplete: () => void): UseInteractiveLoad
       if (!hasTriggeredRef.current) {
         handleLaunchTrigger();
       }
-    }, 12000);
+    }, 1500);
 
     return () => clearTimeout(autoTimer);
   }, [phase, handleLaunchTrigger]);

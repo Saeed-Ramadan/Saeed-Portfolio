@@ -2,8 +2,8 @@ import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-scroll";
-import bgImg from "../assets/bg.png";
-import avatarReadyImg from "../assets/avatar/saeed_avatar_ready.jpg";
+import bgImg from "../assets/bg.webp";
+import avatarReadyImg from "../assets/avatar/saeed_avatar_ready.webp";
 import { useClipboard } from "../hooks/useClipboard";
 import { useSocialPreview } from "../hooks/useSocialPreview";
 import SocialPreviewCard from "./SocialPreviewCard";
@@ -203,7 +203,7 @@ const Hero: React.FC = () => {
             </button>
 
             {/* Social Icons with Magnetic physics */}
-            <div className="flex items-center gap-2 ml-auto rtl:ml-0 rtl:mr-auto">
+            <div className="flex items-center justify-center gap-2 w-full sm:w-auto sm:ml-auto sm:rtl:ml-0 sm:rtl:mr-auto">
               <MagneticButton strength={0.4}>
                 <SocialIcon
                   href="https://wa.me/201126488442"
@@ -214,7 +214,7 @@ const Hero: React.FC = () => {
               </MagneticButton>
               <MagneticButton strength={0.4}>
                 <SocialIcon
-                  href="https://www.linkedin.com/in/saeed-ramadan-686186201"
+                  href="https://www.linkedin.com/in/saeed-ramadan/"
                   icon="bxl-linkedin"
                   hoverColor="hover:text-blue-500 hover:border-blue-500/40"
                   platform="linkedin"

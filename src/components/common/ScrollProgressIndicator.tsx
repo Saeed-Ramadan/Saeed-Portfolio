@@ -21,15 +21,15 @@ export const ScrollProgressIndicator: React.FC = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.9 }}
           transition={{ duration: 0.3 }}
-          className="fixed bottom-6 left-6 rtl:left-auto rtl:right-6 z-[9990] select-none"
+          className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 rtl:left-auto rtl:right-4 sm:rtl:right-6 z-[9990] select-none opacity-80 sm:opacity-100"
         >
           <button
             onClick={scrollToTop}
             title={t("hero.scrollDown")}
-            className="group flex items-center gap-2.5 p-1.5 pr-3 rtl:pr-1.5 rtl:pl-3 rounded-full border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-[#0c121e]/85 backdrop-blur-md shadow-lg hover:shadow-xl hover:border-indigo-500/40 transition-all cursor-pointer"
+            className="group flex items-center gap-2.5 p-1 sm:p-1.5 sm:pr-3 sm:rtl:pr-1.5 sm:rtl:pl-3 rounded-full border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-[#0c121e]/85 backdrop-blur-md shadow-lg hover:shadow-xl hover:border-indigo-500/40 transition-all cursor-pointer"
           >
             {/* Circular Progress Gauge */}
-            <div className="relative w-9 h-9 flex items-center justify-center">
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">
               <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 40 40">
                 {/* Background Ring */}
                 <circle

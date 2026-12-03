@@ -1,9 +1,9 @@
-import personalImg from "../assets/html,css pro/personal.png";
-import srGymImg from "../assets/react pro/sr-gym.png";
-import pizzaImg from "../assets/react pro/Fast React Pizza Co..png";
+import personalImg from "../assets/html,css pro/personal.webp";
+import srGymImg from "../assets/react pro/sr-gym.webp";
+import pizzaImg from "../assets/react pro/Fast React Pizza Co..webp";
 
 // ─── Bynona Images ───────────────────────────────────────────────────────────
-import bynonaLogo from "../assets/bynona/logo-bynona.png";
+import bynonaLogo from "../assets/bynona/logo-bynona.webp";
 import bynonaHome from "../assets/bynona/home_result.webp";
 import bynonaHomeDark from "../assets/bynona/home-dark_result.webp";
 import bynonaHomeEng from "../assets/bynona/home-eng_result.webp";
@@ -39,8 +39,8 @@ import bynonaRegister from "../assets/bynona/register_result.webp";
 import bynonaReDark from "../assets/bynona/re-dark_result.webp";
 
 // ─── Propix8 Images ──────────────────────────────────────────────────────────
-import propixLogo from "../assets/Propix8/logo-propix8.png";
-import propixHomeMain from "../assets/Propix8/homemain.jpg";
+import propixLogo from "../assets/Propix8/logo-propix8.webp";
+import propixHomeMain from "../assets/Propix8/homemain.webp";
 import propixHome from "../assets/Propix8/home.webp";
 import propixAllUnits from "../assets/Propix8/allunits.webp";
 import propixCompound from "../assets/Propix8/compound.webp";
@@ -63,66 +63,66 @@ import propixAboutUs from "../assets/Propix8/aboutus.webp";
 import propixOurServices from "../assets/Propix8/ourservices.webp";
 
 // ─── Hope Images ─────────────────────────────────────────────────────────────
-import hopeLogoImg from "../assets/hope/logo-hope.png";
-import hopeHero from "../assets/hope/hero.png";
-import hopeHomePage from "../assets/hope/home page.png";
-import hopeLogin from "../assets/hope/login.png";
-import hopeRegister from "../assets/hope/register.png";
-import hopeSignUp from "../assets/hope/sign up page.png";
-import hopeLogInPage from "../assets/hope/Log in page.png";
-import hopeCreatePost from "../assets/hope/createpost.png";
-import hopeShare from "../assets/hope/share.png";
-import hopeChat from "../assets/hope/chat.png";
-import hopeNotification from "../assets/hope/notification.png";
-import hopeArchive from "../assets/hope/archive.png";
-import hopeDashGeneral from "../assets/hope/dashgeneral.png";
-import hopeDashPosts from "../assets/hope/dashposts.png";
-import hopeDashUsers from "../assets/hope/dashusers.png";
-import hopeDashAdmins from "../assets/hope/dashadmins.png";
-import hopeDashReports from "../assets/hope/dashreports.png";
-import hopeDashAccounts from "../assets/hope/dashacounts.png";
-import hopeOwnPro1 from "../assets/hope/ownpro1.png";
-import hopeOwnPro2 from "../assets/hope/ownpro2.png";
-import hopeOwnPro3 from "../assets/hope/ownpro3.png";
-import hopeOwnPro4 from "../assets/hope/ownpro4.png";
-import hopeOwnPro5 from "../assets/hope/ownpro5.png";
-import hopeOwnPro6 from "../assets/hope/ownpro6.png";
+import hopeLogoImg from "../assets/hope/logo-hope.webp";
+import hopeHero from "../assets/hope/hero.webp";
+import hopeHomePage from "../assets/hope/home page.webp";
+import hopeLogin from "../assets/hope/login.webp";
+import hopeRegister from "../assets/hope/register.webp";
+import hopeSignUp from "../assets/hope/sign up page.webp";
+import hopeLogInPage from "../assets/hope/Log in page.webp";
+import hopeCreatePost from "../assets/hope/createpost.webp";
+import hopeShare from "../assets/hope/share.webp";
+import hopeChat from "../assets/hope/chat.webp";
+import hopeNotification from "../assets/hope/notification.webp";
+import hopeArchive from "../assets/hope/archive.webp";
+import hopeDashGeneral from "../assets/hope/dashgeneral.webp";
+import hopeDashPosts from "../assets/hope/dashposts.webp";
+import hopeDashUsers from "../assets/hope/dashusers.webp";
+import hopeDashAdmins from "../assets/hope/dashadmins.webp";
+import hopeDashReports from "../assets/hope/dashreports.webp";
+import hopeDashAccounts from "../assets/hope/dashacounts.webp";
+import hopeOwnPro1 from "../assets/hope/ownpro1.webp";
+import hopeOwnPro2 from "../assets/hope/ownpro2.webp";
+import hopeOwnPro3 from "../assets/hope/ownpro3.webp";
+import hopeOwnPro4 from "../assets/hope/ownpro4.webp";
+import hopeOwnPro5 from "../assets/hope/ownpro5.webp";
+import hopeOwnPro6 from "../assets/hope/ownpro6.webp";
 
 // ─── CiHost Images (Modern Digital Solutions) ──────────────────────────────
-import cihostHero from "../assets/cihost/cihost-hero.png";
-import cihostHeroAr from "../assets/cihost/cihost-hero-ar.png";
-import cihostFeatures from "../assets/cihost/cihost-features.png";
-import cihostModules from "../assets/cihost/cihost-modules.png";
-import cihostProcess from "../assets/cihost/cihost-process.png";
-import cihostSectors from "../assets/cihost/cihost-sectors.png";
-import cihostSectorDetail from "../assets/cihost/cihost-sector-detail.png";
-import cihostPricing from "../assets/cihost/cihost-pricing.png";
-import cihostContact from "../assets/cihost/cihost-contact.png";
-import cihostAiWidget from "../assets/cihost/cihost-ai-widget.png";
-import cihostAiResponse from "../assets/cihost/cihost-ai-response.png";
-import cihostReferences from "../assets/cihost/cihost-references.png";
-import cihostFooter from "../assets/cihost/cihost-footer.png";
+import cihostHero from "../assets/cihost/cihost-hero.webp";
+import cihostHeroAr from "../assets/cihost/cihost-hero-ar.webp";
+import cihostFeatures from "../assets/cihost/cihost-features.webp";
+import cihostModules from "../assets/cihost/cihost-modules.webp";
+import cihostProcess from "../assets/cihost/cihost-process.webp";
+import cihostSectors from "../assets/cihost/cihost-sectors.webp";
+import cihostSectorDetail from "../assets/cihost/cihost-sector-detail.webp";
+import cihostPricing from "../assets/cihost/cihost-pricing.webp";
+import cihostContact from "../assets/cihost/cihost-contact.webp";
+import cihostAiWidget from "../assets/cihost/cihost-ai-widget.webp";
+import cihostAiResponse from "../assets/cihost/cihost-ai-response.webp";
+import cihostReferences from "../assets/cihost/cihost-references.webp";
+import cihostFooter from "../assets/cihost/cihost-footer.webp";
 
 // ─── Fatma Magdy Images (Freelance Personal Branding) ──────────────────────
-import fatmaHero from "../assets/fatma magdy portfolio/hero.png";
-import fatmaFull from "../assets/fatma magdy portfolio/full.png";
-import fatmaLogo from "../assets/fatma magdy portfolio/logo.png";
+import fatmaHero from "../assets/fatma magdy portfolio/hero.webp";
+import fatmaFull from "../assets/fatma magdy portfolio/full.webp";
+import fatmaLogo from "../assets/fatma magdy portfolio/logo.webp";
 
 // ─── SR Programming Academy Images ──────────────────────────────────────────
-import srHero from "../assets/SR/Hero.png";
-import srFull from "../assets/SR/full.png";
-import srLogo from "../assets/SR/logo.png";
+import srHero from "../assets/SR/Hero.webp";
+import srFull from "../assets/SR/full.webp";
+import srLogo from "../assets/SR/logo.webp";
 
 // ─── Zakaa Academy Images (Freelance Saudi EdTech Platform) ─────────────────
-import zakaaHero from "../assets/Zakaa/Hero.png";
-import zakaaFull from "../assets/Zakaa/full.png";
-import zakaaLogo from "../assets/Zakaa/logo.png";
+import zakaaHero from "../assets/Zakaa/Hero.webp";
+import zakaaFull from "../assets/Zakaa/full.webp";
+import zakaaLogo from "../assets/Zakaa/logo.webp";
 
 // ─── ClickNest Images (Freelance Digital Growth Agency) ──────────────────────
-import clickNestLogo from "../assets/ClickNest/logo.png";
-import clickNestHero from "../assets/ClickNest/Hero.png";
-import clickNestFull1 from "../assets/ClickNest/Full1.png";
-import clickNestFull2 from "../assets/ClickNest/Full2.png";
+import clickNestLogo from "../assets/ClickNest/logo.webp";
+import clickNestHero from "../assets/ClickNest/Hero.webp";
+import clickNestFull1 from "../assets/ClickNest/Full1.webp";
+import clickNestFull2 from "../assets/ClickNest/Full2.webp";
 
 export interface ProjectFeature {
   titleKey: string;

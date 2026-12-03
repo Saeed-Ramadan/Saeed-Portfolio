@@ -14,9 +14,33 @@ const PropixDetails = lazy(() => import("./pages/PropixDetails"));
 const CiHostDetails = lazy(() => import("./pages/CiHostDetails"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
+// RATIONALE: The intro loader is a first-impression moment, not a gate. Recruiters who deep-link to a
+// project, come back in the same session, or prefer reduced motion go straight to the content.
+const LOADER_SEEN_KEY = "sr-loader-seen";
+
+const shouldShowIntroLoader = (): boolean => {
+  if (typeof window === "undefined") return false;
+  if (window.location.pathname !== "/") return false;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
+  try {
+    return sessionStorage.getItem(LOADER_SEEN_KEY) !== "1";
+  } catch {
+    return true;
+  }
+};
+
 function App() {
   const { i18n } = useTranslation();
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState<boolean>(shouldShowIntroLoader);
+
+  const handleLoaderComplete = () => {
+    try {
+      sessionStorage.setItem(LOADER_SEEN_KEY, "1");
+    } catch {
+      /* storage unavailable: loader simply shows again next visit */
+    }
+    setIsLoading(false);
+  };
 
   useEffect(() => {
     document.documentElement.dir = i18n.language === "ar" ? "rtl" : "ltr";
@@ -27,7 +51,7 @@ function App() {
     <Router>
       <AnimatePresence mode="wait">
         {isLoading ? (
-          <Loader key="loader" onComplete={() => setIsLoading(false)} />
+          <Loader key="loader" onComplete={handleLoaderComplete} />
         ) : (
           <div
             key="main-app"

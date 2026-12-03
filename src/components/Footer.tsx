@@ -18,7 +18,7 @@ const Footer: React.FC = () => {
       label: "GitHub",
     },
     {
-      href: "https://www.linkedin.com/in/saeed-ramadan-686186201",
+      href: "https://www.linkedin.com/in/saeed-ramadan/",
       icon: "bxl-linkedin",
       label: "LinkedIn",
     },

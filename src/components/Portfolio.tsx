@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -14,6 +14,24 @@ const Portfolio: React.FC = () => {
   const { t, i18n } = useTranslation();
   const isAr = i18n.language === "ar";
   const { activeFilter, setFilter, filteredProjects } = usePortfolioFilter();
+
+  // Show the strongest projects first and keep the page scannable (especially on mobile).
+  const INITIAL_VISIBLE = 6;
+  const [showAll, setShowAll] = useState(false);
+  // Flagship work first: real company projects with case studies, then the graduation project, then the rest.
+  const FEATURED_ORDER = ["cihost", "bymona", "propix8", "hope"];
+  const rank = (id: string) => {
+    const i = FEATURED_ORDER.indexOf(id);
+    return i === -1 ? FEATURED_ORDER.length : i;
+  };
+  const orderedProjects = [...filteredProjects].sort((a, b) => rank(a.id) - rank(b.id));
+  const visibleProjects = showAll ? orderedProjects : orderedProjects.slice(0, INITIAL_VISIBLE);
+  const hasMore = filteredProjects.length > INITIAL_VISIBLE;
+
+  const handleFilterChange = (value: ProjectCategory) => {
+    setFilter(value);
+    setShowAll(false);
+  };
 
   const filterTabs: { labelKey: string; value: ProjectCategory }[] = [
     { labelKey: "portfolio.all", value: "all" },
@@ -37,7 +55,7 @@ const Portfolio: React.FC = () => {
             {filterTabs.map((tab) => (
               <button
                 key={tab.value}
-                onClick={() => setFilter(tab.value)}
+                onClick={() => handleFilterChange(tab.value)}
                 className={`px-4 py-2 rounded-lg text-xs font-bold transition-all duration-300 ease-apple cursor-pointer ${
                   activeFilter === tab.value
                     ? "bg-indigo-600 text-white shadow-sm"
@@ -53,7 +71,7 @@ const Portfolio: React.FC = () => {
         {/* Projects Grid */}
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, idx) => (
+            {visibleProjects.map((project, idx) => (
               <motion.div
                 key={project.id}
                 layout
@@ -188,6 +206,29 @@ const Portfolio: React.FC = () => {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {hasMore && (
+          <div className="flex justify-center mt-10">
+            <button
+              type="button"
+              onClick={() => {
+                if (showAll) {
+                  document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+                setShowAll((prev) => !prev);
+              }}
+              aria-expanded={showAll}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/[0.03] hover:border-indigo-500/40 text-title text-sm font-bold transition-all duration-300 ease-apple active:scale-[0.98] cursor-pointer"
+            >
+              <span>
+                {showAll
+                  ? t("portfolio.showLess")
+                  : `${t("portfolio.showMore")} (${filteredProjects.length})`}
+              </span>
+              <i className={`bx ${showAll ? "bx-chevron-up" : "bx-chevron-down"} text-lg`} />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

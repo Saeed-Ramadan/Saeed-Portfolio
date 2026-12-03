@@ -15,28 +15,12 @@ interface CurrentRoleConfig {
 
 const ACTIVE_ROLES: CurrentRoleConfig[] = [
   {
-    id: "modernDigital",
-    companyKey: "hero.activeRoles.modernDigital.company",
-    roleKey: "hero.activeRoles.modernDigital.role",
-    icon: "bx bx-code-alt",
-    colorClass: "text-cyan-400",
-    badgeBg: "bg-cyan-500/15 border-cyan-500/25",
-  },
-  {
     id: "pyramid",
     companyKey: "hero.activeRoles.pyramid.company",
     roleKey: "hero.activeRoles.pyramid.role",
     icon: "bx bx-buildings",
     colorClass: "text-indigo-400",
     badgeBg: "bg-indigo-500/15 border-indigo-500/25",
-  },
-  {
-    id: "deci",
-    companyKey: "hero.activeRoles.deci.company",
-    roleKey: "hero.activeRoles.deci.role",
-    icon: "bx bxs-institution",
-    colorClass: "text-amber-400",
-    badgeBg: "bg-amber-500/15 border-amber-500/25",
   },
 ];
 

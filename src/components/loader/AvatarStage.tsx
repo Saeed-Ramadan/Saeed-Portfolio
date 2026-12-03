@@ -1,8 +1,8 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { LoaderPhase } from "../../types/loader";
-import avatarReadyImg from "../../assets/avatar/saeed_avatar_ready.jpg";
-import avatarClickImg from "../../assets/avatar/saeed_avatar_click.jpg";
+import avatarReadyImg from "../../assets/avatar/saeed_avatar_ready.webp";
+import avatarClickImg from "../../assets/avatar/saeed_avatar_click.webp";
 
 interface AvatarStageProps {
   phase: LoaderPhase;
