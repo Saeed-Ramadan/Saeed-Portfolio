@@ -10,30 +10,17 @@ import { appleFadeUp, appleScaleReveal } from "../utils/motion";
 const About: React.FC = () => {
   const { t } = useTranslation();
 
+  // Hero already shows years + projects; About adds the proof that is unique to this section.
   const stats = [
-    {
-      value: t("about.stats.expValue"),
-      label: t("about.stats.expLabel"),
-      icon: "bx-time-five",
-      color: "from-blue-500 to-indigo-500",
-    },
-    {
-      value: t("about.stats.projectsValue"),
-      label: t("about.stats.projectsLabel"),
-      icon: "bx-briefcase-alt-2",
-      color: "from-indigo-500 to-purple-500",
-    },
     {
       value: t("about.stats.satisfactionValue"),
       label: t("about.stats.satisfactionLabel"),
-      icon: "bx-check-double",
-      color: "from-emerald-500 to-teal-500",
+      icon: "bx-group",
     },
     {
       value: t("about.stats.gradeValue"),
       label: t("about.stats.gradeLabel"),
       icon: "bxs-graduation",
-      color: "from-amber-500 to-orange-500",
     },
   ];
 
@@ -42,19 +29,19 @@ const About: React.FC = () => {
       title: t("about.pillars.p1_title"),
       desc: t("about.pillars.p1_desc"),
       icon: "bx-layer",
-      accent: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
+      accent: "text-indigo-500 bg-indigo-500/10 border-indigo-500/20",
     },
     {
       title: t("about.pillars.p2_title"),
       desc: t("about.pillars.p2_desc"),
       icon: "bx-tachometer",
-      accent: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+      accent: "text-indigo-500 bg-indigo-500/10 border-indigo-500/20",
     },
     {
       title: t("about.pillars.p3_title"),
       desc: t("about.pillars.p3_desc"),
       icon: "bx-broadcast",
-      accent: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
+      accent: "text-indigo-500 bg-indigo-500/10 border-indigo-500/20",
     },
   ];
 
@@ -84,11 +71,7 @@ const About: React.FC = () => {
                   <span>Front-End Development</span>
                 </div>
 
-                <h3 className="text-xl md:text-2xl font-bold text-title mb-4 leading-snug">
-                  {t("about.title")}
-                </h3>
-
-                <p className="text-text text-sm md:text-base leading-relaxed mb-6 font-normal">
+                <p className="text-text text-base md:text-lg leading-relaxed mb-6 font-normal">
                   {t("about.description")}
                 </p>
               </div>
@@ -104,7 +87,7 @@ const About: React.FC = () => {
           </motion.div>
 
           {/* Stats Grid (lg:col-span-5) */}
-          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div className="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-4">
             {stats.map((stat, idx) => (
               <motion.div
                 key={stat.label}
@@ -122,12 +105,12 @@ const About: React.FC = () => {
                   </div>
                   <div>
                     <span
-                      className={`block text-2xl md:text-3xl font-black bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}
+                      className="block text-3xl md:text-4xl font-bold text-title tracking-tight"
                       dir="ltr"
                     >
                       {stat.value}
                     </span>
-                    <span className="text-xs font-medium text-textLight mt-1 block leading-tight">
+                    <span className="text-sm font-medium text-textLight mt-1 block leading-tight">
                       {stat.label}
                     </span>
                   </div>
@@ -174,12 +157,9 @@ const About: React.FC = () => {
           viewport={{ once: true, margin: "-50px" }}
           className="mt-6"
         >
-          <div className="flex items-center gap-2 mb-3">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <h4 className="text-xs font-bold uppercase tracking-wider text-textLight">
-              Interactive Dev Console
-            </h4>
-          </div>
+          <p className="text-xs text-textLight mb-3">
+            {t("about.terminalHint")}
+          </p>
           <DevTerminal />
         </motion.div>
       </div>

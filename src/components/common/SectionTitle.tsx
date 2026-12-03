@@ -1,6 +1,5 @@
 import React from "react";
 import { motion } from "framer-motion";
-import ScrambleText from "./ScrambleText";
 import { appleFadeUp } from "../../utils/motion";
 
 interface SectionTitleProps {
@@ -42,11 +41,11 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
       </div>
 
       {/* Main Title with Scramble Decrypt */}
-      <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-title">
-        <ScrambleText text={title} triggerOnHover />{" "}
+      <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-title">
+        {title}{" "}
         {titleHighlight && (
           <span className="text-indigo-600 dark:text-indigo-400">
-            <ScrambleText text={titleHighlight} triggerOnHover />
+            {titleHighlight}
           </span>
         )}
       </h2>

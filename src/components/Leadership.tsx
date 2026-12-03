@@ -31,7 +31,7 @@ const Leadership: React.FC = () => {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <div
-                      className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center text-white text-xl shadow-sm`}
+                      className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-500 flex items-center justify-center text-xl"
                     >
                       <i className={`bx ${item.icon}`} />
                     </div>

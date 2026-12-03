@@ -30,7 +30,7 @@ const Contact: React.FC = () => {
       value: "saeedramadan82@gmail.com",
       action: "copy",
       icon: "bx-envelope",
-      color: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
+      color: "text-indigo-500 bg-indigo-500/10 border-indigo-500/20",
     },
     {
       id: "phonePrimary",
@@ -40,7 +40,7 @@ const Contact: React.FC = () => {
       telLink: "tel:+201032426483",
       waLink: "https://wa.me/201032426483",
       icon: "bx-phone-call",
-      color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
+      color: "text-indigo-500 bg-indigo-500/10 border-indigo-500/20",
       isPrimaryCall: true,
     },
     {
@@ -51,7 +51,7 @@ const Contact: React.FC = () => {
       telLink: "tel:+201126488442",
       waLink: "https://wa.me/201126488442",
       icon: "bxl-whatsapp",
-      color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+      color: "text-indigo-500 bg-indigo-500/10 border-indigo-500/20",
       isPrimaryCall: false,
     },
     {
@@ -60,7 +60,7 @@ const Contact: React.FC = () => {
       value: t("contact.locationVal"),
       action: "none",
       icon: "bx-map-pin",
-      color: "text-rose-400 bg-rose-500/10 border-rose-500/20",
+      color: "text-indigo-500 bg-indigo-500/10 border-indigo-500/20",
     },
   ];
 
@@ -96,11 +96,7 @@ const Contact: React.FC = () => {
                         </span>
                         {item.noteKey && (
                           <span
-                            className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded ${
-                              item.isPrimaryCall
-                                ? "bg-cyan-500/15 text-cyan-500 dark:text-cyan-400 border border-cyan-500/25"
-                                : "bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 border border-emerald-500/25"
-                            }`}
+                            className="text-[11px] font-medium text-textLight"
                           >
                             {t(item.noteKey)}
                           </span>
@@ -116,7 +112,7 @@ const Contact: React.FC = () => {
                     {item.telLink && (
                       <a
                         href={item.telLink}
-                        className="px-2.5 py-1.5 rounded-lg border border-cyan-500/30 hover:border-cyan-500 text-xs font-semibold text-cyan-500 dark:text-cyan-400 hover:bg-cyan-500/10 transition-all cursor-pointer flex items-center gap-1"
+                        className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 hover:border-indigo-500/50 text-xs font-semibold text-title hover:bg-indigo-500/5 transition-all cursor-pointer flex items-center gap-1"
                         title={t("contact.call")}
                       >
                         <i className="bx bx-phone-call text-sm" />
@@ -128,7 +124,7 @@ const Contact: React.FC = () => {
                         href={item.waLink}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-2.5 py-1.5 rounded-lg border border-emerald-500/30 hover:border-emerald-500 text-xs font-semibold text-emerald-500 dark:text-emerald-400 hover:bg-emerald-500/10 transition-all cursor-pointer flex items-center gap-1"
+                        className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 hover:border-emerald-500/50 text-xs font-semibold text-title hover:bg-emerald-500/5 transition-all cursor-pointer flex items-center gap-1"
                         title={t("contact.chatWA")}
                       >
                         <i className="bx bxl-whatsapp text-sm" />
@@ -157,40 +153,6 @@ const Contact: React.FC = () => {
               </SpotlightCard>
             ))}
 
-            {/* Direct Communication Action Banner */}
-            <SpotlightCard className="p-5 bg-gradient-to-r from-cyan-500/10 via-emerald-500/10 to-teal-500/10 border-cyan-500/20">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h4 className="text-xs font-bold text-cyan-400 flex items-center gap-1.5">
-                    <i className="bx bx-phone-call text-base" />
-                    <span>{t("contact.quickChatBannerTitle")}</span>
-                  </h4>
-                  <p className="text-[11px] text-textLight mt-0.5">
-                    {t("contact.quickChatBannerDesc")}
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <a
-                    href="tel:+201032426483"
-                    className="px-3.5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition-all shadow-xs inline-flex items-center gap-1.5"
-                    title="Call 01032426483"
-                  >
-                    <i className="bx bx-phone-call text-sm" />
-                    <span>01032426483</span>
-                  </a>
-                  <a
-                    href="https://wa.me/201126488442"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-xs inline-flex items-center gap-1.5"
-                    title="WhatsApp 01126488442 (Preferred for WhatsApp)"
-                  >
-                    <i className="bx bxl-whatsapp text-sm" />
-                    <span>01126488442</span>
-                  </a>
-                </div>
-              </div>
-            </SpotlightCard>
           </div>
 
           {/* Quick Contact Form (lg:col-span-7) */}

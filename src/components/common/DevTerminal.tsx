@@ -31,7 +31,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ className = "" }) => {
           <span className="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block" />
           <span className="w-3 h-3 rounded-full bg-[#27c93f] inline-block" />
           <span className="text-xs text-slate-400 font-semibold ml-2 font-mono">
-            saeed@react-architect:~
+            saeed@portfolio:~
           </span>
         </div>
         <div className="text-[11px] text-slate-500 font-mono hidden sm:inline-block">

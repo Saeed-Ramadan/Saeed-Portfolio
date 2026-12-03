@@ -22,7 +22,6 @@ interface ExperienceItem {
 // Uses Apple-style spring curves for calm and elegant timeline item transitions.
 const Qualification: React.FC = () => {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState<"all" | "work" | "teaching">("all");
   // Cards start compact (2 bullets, 5 tags) so the timeline scans fast, especially on mobile.
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const PREVIEW_BULLETS = 2;
@@ -200,10 +199,9 @@ const Qualification: React.FC = () => {
     },
   ];
 
-  const filteredExperiences =
-    activeTab === "all"
-      ? experiences
-      : experiences.filter((e) => e.category === activeTab);
+  // Work roles get full cards; teaching roles are grouped into one compact card so the timeline stays short.
+  const workItems = experiences.filter((e) => e.category === "work");
+  const teachingItems = experiences.filter((e) => e.category === "teaching");
 
   return (
     <section className="py-20 relative overflow-hidden bg-body" id="qualification">
@@ -214,46 +212,10 @@ const Qualification: React.FC = () => {
           subtitle={t("qualification.subtitle")}
         />
 
-        {/* Tab Controls */}
-        <div className="flex justify-center mb-12">
-          <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08]">
-            <button
-              onClick={() => setActiveTab("all")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all duration-300 ease-apple cursor-pointer ${
-                activeTab === "all"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-textLight hover:text-title"
-              }`}
-            >
-              {t("portfolio.all")}
-            </button>
-            <button
-              onClick={() => setActiveTab("work")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all duration-300 ease-apple cursor-pointer ${
-                activeTab === "work"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-textLight hover:text-title"
-              }`}
-            >
-              {t("qualification.tabWork")}
-            </button>
-            <button
-              onClick={() => setActiveTab("teaching")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all duration-300 ease-apple cursor-pointer ${
-                activeTab === "teaching"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-textLight hover:text-title"
-              }`}
-            >
-              {t("qualification.tabTeaching")}
-            </button>
-          </div>
-        </div>
-
         {/* Timeline List */}
         <div className="space-y-6">
           <AnimatePresence mode="popLayout">
-            {filteredExperiences.map((exp, idx) => (
+            {workItems.map((exp, idx) => (
               <motion.div
                 key={exp.id}
                 layout
@@ -346,6 +308,66 @@ const Qualification: React.FC = () => {
               </motion.div>
             ))}
           </AnimatePresence>
+
+          {teachingItems.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.6, ease: APPLE_EASE }}
+            >
+              <SpotlightCard className="p-6 md:p-8">
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
+                    {t("qualification.tabTeaching")}
+                  </span>
+                </div>
+                <h3 className="text-lg md:text-xl font-bold text-title">
+                  {t("qualification.teachingGroupTitle")}
+                </h3>
+                <p className="text-sm text-textLight mt-1 mb-5">
+                  {t("qualification.teachingGroupSubtitle")}
+                </p>
+
+                <ul className="divide-y divide-slate-200/80 dark:divide-white/[0.08] border-t border-slate-200/80 dark:border-white/[0.08]">
+                  {teachingItems.map((exp) => (
+                    <li key={exp.id} className="py-4">
+                      <button
+                        type="button"
+                        onClick={() => toggleExpanded(exp.id)}
+                        aria-expanded={!!expanded[exp.id]}
+                        className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 text-start cursor-pointer group"
+                      >
+                        <span>
+                          <span className="block text-sm md:text-base font-semibold text-title group-hover:text-indigo-500 transition-colors">
+                            {t(exp.titleKey)}
+                          </span>
+                          <span className="block text-sm text-indigo-500">
+                            {t(exp.companyKey)}
+                          </span>
+                        </span>
+                        <span className="flex items-center gap-2 shrink-0 text-xs text-textLight">
+                          <span>{t(exp.dateKey)}</span>
+                          <i className={`bx ${expanded[exp.id] ? "bx-chevron-up" : "bx-chevron-down"} text-base`} />
+                        </span>
+                      </button>
+
+                      {expanded[exp.id] && (
+                        <ul className="space-y-2 mt-3">
+                          {exp.bullets.map((bullet, bIdx) => (
+                            <li key={bIdx} className="text-sm text-text flex items-start gap-2.5 leading-relaxed">
+                              <i className="bx bx-check text-indigo-500 text-base shrink-0 mt-0.5" />
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </SpotlightCard>
+            </motion.div>
+          )}
         </div>
       </div>
     </section>

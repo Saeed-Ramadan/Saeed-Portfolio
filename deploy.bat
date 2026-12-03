@@ -12,7 +12,7 @@ if errorlevel 1 (
 echo.
 echo === Build OK. Committing and pushing to GitHub ===
 git add -A
-git commit -m "Portfolio design pass: cleaner hero, case studies, compact experience, nav and typography"
+git commit -m "Design pass 2: calmer palette, compact experience and skills, framed project shots, dark default"
 git push origin main
 echo.
 echo === Done. Vercel will deploy automatically in 1-2 minutes ===

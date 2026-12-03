@@ -86,20 +86,26 @@ const Portfolio: React.FC = () => {
                   innerClassName="flex flex-col justify-between h-full"
                 >
                   <div className="flex-1 flex flex-col">
-                    {/* Project Image Banner */}
-                    <div className="relative aspect-video w-full overflow-hidden bg-slate-900 border-b border-slate-200/80 dark:border-white/[0.08] shrink-0">
-                      <img
-                        src={project.details.heroImage || project.img}
-                        alt={t(project.titleKey)}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover object-top transition-transform duration-700 ease-apple group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent opacity-50" />
+                    {/* Project Image Banner: every screenshot sits in the same minimal browser frame */}
+                    <div className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-white/[0.03] border-b border-slate-200/80 dark:border-white/[0.08] shrink-0 px-5 pt-5">
+                      <div className="h-full flex flex-col rounded-t-lg overflow-hidden border border-b-0 border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 shadow-sm transition-transform duration-500 ease-apple group-hover:-translate-y-1">
+                        <div className="h-5 shrink-0 flex items-center gap-1 px-2 bg-slate-50 dark:bg-white/[0.04] border-b border-slate-200 dark:border-white/10" aria-hidden="true">
+                          <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-white/20" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-white/20" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-white/20" />
+                        </div>
+                        <img
+                          src={project.details.heroImage || project.img}
+                          alt={t(project.titleKey)}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full flex-1 min-h-0 object-cover object-top"
+                        />
+                      </div>
 
                       {/* Top Chips: Category & Affiliation */}
-                      <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-10 pointer-events-none">
-                        <span className="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-900/80 backdrop-blur-md text-white border border-white/10">
+                      <div className="absolute bottom-3 inset-x-8 flex items-center justify-between gap-2 z-10 pointer-events-none">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/90 dark:bg-slate-900/85 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10">
                           {project.theme.label}
                         </span>
 
@@ -112,15 +118,7 @@ const Portfolio: React.FC = () => {
                         {/* Affiliation Badge Tag */}
                         <div className="flex items-center gap-1.5 mb-2">
                           <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold ${
-                              project.affiliation.type === "company"
-                                ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"
-                                : project.affiliation.type === "grad"
-                                ? "bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20"
-                                : project.affiliation.type === "freelance"
-                                ? "bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20"
-                                : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20"
-                            }`}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400"
                           >
                             <i className={`bx ${project.affiliation.icon} text-xs`} />
                             <span>{t(project.affiliation.badgeKey)}</span>

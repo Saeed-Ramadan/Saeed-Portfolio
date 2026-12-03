@@ -11,7 +11,16 @@ interface ThemeState {
 
 export const useThemeStore = create<ThemeState>((set) => {
   // Sync the theme with DOM immediately on store initialization
-  const initialTheme = (localStorage.getItem("selected-theme") as Theme) || "light";
+  // Dark is the default first impression (it matches the pre-JS CSS, so no flash); a saved choice always wins.
+  const readSaved = (): Theme | null => {
+    try {
+      const v = localStorage.getItem("selected-theme");
+      return v === "light" || v === "dark" ? v : null;
+    } catch {
+      return null;
+    }
+  };
+  const initialTheme: Theme = readSaved() ?? "dark";
 
   const applyTheme = (theme: Theme) => {
     const root = window.document.documentElement;
@@ -22,7 +31,11 @@ export const useThemeStore = create<ThemeState>((set) => {
       root.classList.remove("light-theme");
       root.classList.add("dark");
     }
-    localStorage.setItem("selected-theme", theme);
+    try {
+      localStorage.setItem("selected-theme", theme);
+    } catch {
+      /* storage unavailable */
+    }
   };
 
   applyTheme(initialTheme);

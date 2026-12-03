@@ -50,7 +50,7 @@ i18n
             "cihost": {
               "challenge": "A hospitality platform that must look and work perfectly in both Arabic (RTL) and English (LTR), with live content from an API.",
               "role": "Front-end developer at Modern Digital Solutions: built the showcase platform, booking forms and the bilingual layout system.",
-              "decisions": "Next.js with React 19 and TypeScript, TanStack Query v5 for API data, Zod-validated demo booking forms, and direction-aware components instead of duplicated layouts.",
+              "decisions": "React 19 with Vite and TypeScript, TanStack Query v5 for API data, Zod-validated demo booking forms, and direction-aware components instead of duplicated layouts.",
               "result": "A single bilingual codebase covering hotels, resorts, chalets and Nile cruises, with an AI assistant section and clean, typed data fetching."
             },
             "hope": {
@@ -100,6 +100,7 @@ i18n
           },
           about: {
             subtitle: "About Me",
+            terminalHint: "Prefer the keyboard? Type help below.",
             title: "Building Fast, Reliable Front-Ends",
             role: "Front-End Developer (React & Next.js)",
             description:
@@ -125,8 +126,8 @@ i18n
           },
           skills: {
             badge: "Technical Stack",
-            title: "Engineering Arsenal",
-            subtitle: "Battle-tested tools and frameworks used to craft production-grade web applications.",
+            title: "Skills & Tools",
+            subtitle: "What I use day to day, grouped by what it is for.",
             categories: {
               react: {
                 title: "React & Next.js Architecture",
@@ -157,11 +158,13 @@ i18n
           qualification: {
             badge: "Career Roadmap",
             title: "Experience & Mentorship",
-            subtitle: "Hands-on commercial engineering, platform leadership, and academic mentoring.",
+            subtitle: "Where I have built products and where I have taught.",
             tabWork: "Professional Experience",
             tabTeaching: "Instruction & Mentorship",
             showMore: "Show details",
             showLess: "Show less",
+            teachingGroupTitle: "Programming & React Instructor",
+            teachingGroupSubtitle: "Since 2022: 150+ students trained across academies and a national initiative. Tap a role for details.",
             current: "Present",
             govInitiative: "Egyptian Government Initiative (MCIT)",
             roles: {
@@ -659,7 +662,7 @@ i18n
             "cihost": {
               "challenge": "منصة ضيافة لازم تشتغل وتظهر بشكل مثالي بالعربي (RTL) والإنجليزي (LTR)، ومحتواها جاي لحظياً من API.",
               "role": "مطور واجهات أمامية في Modern Digital Solutions: بنيت المنصة ونماذج الحجز ونظام التصميم ثنائي اللغة.",
-              "decisions": "Next.js مع React 19 و TypeScript، و TanStack Query v5 لبيانات الـ API، ونماذج حجز متحقق منها بـ Zod، ومكونات بتفهم الاتجاه بدل تكرار التصميم.",
+              "decisions": "React 19 مع Vite و TypeScript، و TanStack Query v5 لبيانات الـ API، ونماذج حجز متحقق منها بـ Zod، ومكونات بتفهم الاتجاه بدل تكرار التصميم.",
               "result": "كود واحد ثنائي اللغة بيغطي الفنادق والمنتجعات والشاليهات والفنادق العائمة، مع قسم للمساعد الذكي وجلب بيانات منظم."
             },
             "hope": {
@@ -709,6 +712,7 @@ i18n
           },
           about: {
             subtitle: "من أنا",
+            terminalHint: "بتحب الكيبورد؟ اكتب help تحت.",
             title: "واجهات أمامية سريعة ويُعتمد عليها",
             role: "مطور واجهات أمامية متخصص في React و Next.js",
             description:
@@ -734,8 +738,8 @@ i18n
           },
           skills: {
             badge: "المهارات والتقنيات",
-            title: "ترسانتي التقنية",
-            subtitle: "أحدث الأدوات وأطر العمل المستخدمة في بناء تطبيقات ويب ذات جودة احترافية.",
+            title: "المهارات والأدوات",
+            subtitle: "الأدوات اللي بستخدمها كل يوم، متقسمة حسب استخدامها.",
             categories: {
               react: {
                 title: "هندسة React و Next.js",
@@ -766,11 +770,13 @@ i18n
           qualification: {
             badge: "المسار المهني",
             title: "الخبرات العملية والتدريب",
-            subtitle: "تطوير منصات برمجية حقيقية، قيادة فرق، وتدريب أجيال جديدة من المطورين.",
+            subtitle: "الأماكن اللي بنيت فيها منتجات حقيقية، والأماكن اللي درّست فيها.",
             tabWork: "الخبرات المهنية",
             tabTeaching: "التدريس والإرشاد التقني",
             showMore: "عرض التفاصيل",
             showLess: "عرض أقل",
+            teachingGroupTitle: "مدرّب برمجة و React",
+            teachingGroupSubtitle: "من 2022: دربت أكتر من 150 طالب في أكاديميات ومبادرة قومية. اضغط على أي دور للتفاصيل.",
             current: "حتى الآن",
             govInitiative: "مبادرة حكومية رسمية (وزارة الاتصالات المصرية)",
             roles: {

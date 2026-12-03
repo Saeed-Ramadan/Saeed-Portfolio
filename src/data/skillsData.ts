@@ -5,7 +5,7 @@ export const skillsCategories: SkillCategory[] = [
     titleKey: "skills.categories.react.title",
     subtitleKey: "skills.categories.react.subtitle",
     skills: [
-      { name: "Next.js (App Router)", icon: "bx-layer", colorClass: "text-slate-100" },
+      { name: "Next.js (App Router)", icon: "bx-layer", colorClass: "text-slate-900 dark:text-slate-100" },
       { name: "React 19 / 18", icon: "bxl-react", colorClass: "text-[#61DAFB]" },
       { name: "Component Architecture", icon: "bx-layer", colorClass: "text-indigo-400" },
       { name: "Hooks & Custom Logic", icon: "bx-code-curly", colorClass: "text-purple-400" },
