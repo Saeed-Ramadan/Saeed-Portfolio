@@ -6,6 +6,7 @@ import { ProjectDetailHeader } from "../components/project-details/ProjectDetail
 import { ProjectLightbox } from "../components/project-details/ProjectLightbox";
 import { useProjectLightbox } from "../hooks/useProjectLightbox";
 import { SpotlightCard } from "../components/common/SpotlightCard";
+import { CaseStudySummary } from "../components/project-details/CaseStudySummary";
 
 // RATIONALE: Redesigned Propix8 Details page adhering to the unified portfolio design tokens (bg-body, text-title, SpotlightCard).
 // Preserves real estate architecture overview, core engineering specs, modular feature cards, and 20+ interface gallery screenshots.
@@ -126,6 +127,8 @@ const PropixDetails: React.FC = () => {
             </div>
           </motion.div>
         </section>
+
+        <CaseStudySummary projectId="propix8" />
 
         {/* ── SYSTEM MODULES & FEATURES ── */}
         <section className="mb-20">

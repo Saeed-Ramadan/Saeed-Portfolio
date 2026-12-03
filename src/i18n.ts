@@ -27,12 +27,45 @@ i18n
             contact: "Contact",
             cv: "Download CV",
           },
+          caseStudy: {
+            "heading": "Case Study",
+            "labels": {
+              "challenge": "The Challenge",
+              "role": "My Role",
+              "decisions": "Key Decisions",
+              "result": "Result"
+            },
+            "bymona": {
+              "challenge": "An e-commerce store that sells to both retail customers and wholesalers, with different prices, cart rules and checkout steps for each.",
+              "role": "Front-end developer at The 4th Pyramid: built the storefront, cart, OTP login and multi-step checkout, and connected them to the Laravel REST API.",
+              "decisions": "Zustand for cart and price-mode state, TanStack Query for caching product data, and Firebase Cloud Messaging plus Laravel Echo for live order updates.",
+              "result": "One codebase that switches cleanly between retail and wholesale pricing, with real-time order tracking and a fast, responsive checkout on mobile."
+            },
+            "propix8": {
+              "challenge": "A real-estate platform where users need to filter many listings and see them on a map without the site feeling slow.",
+              "role": "Front-end developer at The 4th Pyramid: built the listing pages, filters, property details and Google Maps integration.",
+              "decisions": "Mobile-first layouts, lazy-loaded media and route-level code splitting, with filters kept in sync with the URL so searches are shareable.",
+              "result": "A responsive property search with interactive maps and video tours, scoring 90+ on Google Lighthouse."
+            },
+            "cihost": {
+              "challenge": "A hospitality platform that must look and work perfectly in both Arabic (RTL) and English (LTR), with live content from an API.",
+              "role": "Front-end developer at Modern Digital Solutions: built the showcase platform, booking forms and the bilingual layout system.",
+              "decisions": "Next.js with React 19 and TypeScript, TanStack Query v5 for API data, Zod-validated demo booking forms, and direction-aware components instead of duplicated layouts.",
+              "result": "A single bilingual codebase covering hotels, resorts, chalets and Nile cruises, with an AI assistant section and clean, typed data fetching."
+            },
+            "hope": {
+              "challenge": "Help families find missing persons using face recognition, community posts and fast notifications, plus tools for admins to moderate content.",
+              "role": "Project leader and front-end lead for my graduation team at Sohag University: planned the screens, split the work and built the main user and admin interfaces.",
+              "decisions": "Separate user and admin dashboards, real-time notifications, and reusable components shared between posts, reports and user management.",
+              "result": "A complete platform with user, chat and admin analytics screens. The project was graded Excellent."
+            }
+          },
           hero: {
             greeting: "Hello, I'm",
             name: "Saeed Ramadan",
             role: "Front-End Developer (React.js & Next.js)",
             tagline:
-              "Computer Science graduate specializing in crafting high-performance, pixel-perfect web applications using React 19 and Next.js, and complex dashboards with clean, component-based architectures.",
+              "I build fast, responsive web apps with React, Next.js and TypeScript: e-commerce, real-estate and bilingual (Arabic / English) platforms used by real customers.",
             availableStatus: "Available for Opportunities",
             workMode: "Full-Time & Remote",
             downloadCV: "Download CV",
@@ -67,10 +100,10 @@ i18n
           },
           about: {
             subtitle: "About Me",
-            title: "Architecting Scalable Front-End Systems",
-            role: "Front-End Architect (React & Next.js)",
+            title: "Building Fast, Reliable Front-Ends",
+            role: "Front-End Developer (React & Next.js)",
             description:
-              "Computer Science graduate and Front-End Developer with a proven track record of building responsive, high-performance web applications using React.js and Next.js. Specialized in creating intuitive user interfaces and complex dashboards with a focus on clean, reusable component-based architecture. Expert in modern state management (Zustand, React Query, Redux Toolkit) and crafting premium UIs using Tailwind CSS and Material UI. Proven experience integrating RESTful APIs and delivering end-to-end web solutions that align with business goals.",
+              "Computer Science graduate and Front-End Developer building production web apps with React.js and Next.js. I turn Figma designs into responsive, accessible interfaces, connect them to REST APIs, and manage data with Zustand and TanStack Query. I care about performance, clean reusable components, and Arabic / English (RTL / LTR) support. Since 2022 I have also taught programming and React to 150+ students, which keeps my fundamentals sharp.",
             stats: {
               expValue: "2+",
               expLabel: "Years of Experience",
@@ -127,6 +160,8 @@ i18n
             subtitle: "Hands-on commercial engineering, platform leadership, and academic mentoring.",
             tabWork: "Professional Experience",
             tabTeaching: "Instruction & Mentorship",
+            showMore: "Show details",
+            showLess: "Show less",
             current: "Present",
             govInitiative: "Egyptian Government Initiative (MCIT)",
             roles: {
@@ -601,12 +636,45 @@ i18n
             contact: "تواصل معي",
             cv: "تحميل الـ CV",
           },
+          caseStudy: {
+            "heading": "دراسة الحالة",
+            "labels": {
+              "challenge": "التحدي",
+              "role": "دوري",
+              "decisions": "قرارات أساسية",
+              "result": "النتيجة"
+            },
+            "bymona": {
+              "challenge": "متجر إلكتروني بيبيع للعميل العادي ولتاجر الجملة، ولكل واحد أسعار وقواعد سلة وخطوات دفع مختلفة.",
+              "role": "مطور واجهات أمامية في الهرم الرابع: بنيت واجهة المتجر والسلة وتسجيل الدخول بـ OTP والدفع على خطوات، وربطتهم بـ Laravel REST API.",
+              "decisions": "Zustand لحالة السلة ونوع السعر، و TanStack Query لتخزين بيانات المنتجات، و Firebase Cloud Messaging مع Laravel Echo لتحديثات الطلبات اللحظية.",
+              "result": "كود واحد بيبدّل بين سعر القطاعي والجملة بسلاسة، مع تتبع لحظي للطلبات وعملية دفع سريعة ومتجاوبة على الموبايل."
+            },
+            "propix8": {
+              "challenge": "منصة عقارات المستخدم فيها محتاج يفلتر عدد كبير من العقارات ويشوفها على الخريطة من غير ما الموقع يبقى تقيل.",
+              "role": "مطور واجهات أمامية في الهرم الرابع: بنيت صفحات العقارات والفلاتر وتفاصيل العقار وربط Google Maps.",
+              "decisions": "تصميم Mobile-first، وتحميل الصور والفيديو عند الحاجة، وتقسيم الكود على مستوى الصفحات، والفلاتر متزامنة مع الـ URL علشان البحث يتشارك.",
+              "result": "بحث عقارات متجاوب مع خرائط تفاعلية وجولات فيديو، وتقييم أكتر من 90 على Google Lighthouse."
+            },
+            "cihost": {
+              "challenge": "منصة ضيافة لازم تشتغل وتظهر بشكل مثالي بالعربي (RTL) والإنجليزي (LTR)، ومحتواها جاي لحظياً من API.",
+              "role": "مطور واجهات أمامية في Modern Digital Solutions: بنيت المنصة ونماذج الحجز ونظام التصميم ثنائي اللغة.",
+              "decisions": "Next.js مع React 19 و TypeScript، و TanStack Query v5 لبيانات الـ API، ونماذج حجز متحقق منها بـ Zod، ومكونات بتفهم الاتجاه بدل تكرار التصميم.",
+              "result": "كود واحد ثنائي اللغة بيغطي الفنادق والمنتجعات والشاليهات والفنادق العائمة، مع قسم للمساعد الذكي وجلب بيانات منظم."
+            },
+            "hope": {
+              "challenge": "مساعدة العائلات في إيجاد المفقودين بالتعرف على الوجوه والمنشورات المجتمعية والإشعارات السريعة، مع أدوات للمسؤولين لمراجعة المحتوى.",
+              "role": "قائد المشروع ومسؤول الواجهة الأمامية لفريق التخرج في جامعة سوهاج: خططت الشاشات ووزعت الشغل وبنيت واجهات المستخدم والأدمن الأساسية.",
+              "decisions": "لوحة تحكم منفصلة للمستخدم والأدمن، وإشعارات لحظية، ومكونات مشتركة بين المنشورات والبلاغات وإدارة المستخدمين.",
+              "result": "منصة كاملة فيها شاشات المستخدم والشات وتحليلات الأدمن، والمشروع خد تقدير ممتاز."
+            }
+          },
           hero: {
             greeting: "أهلاً بك، أنا",
             name: "سعيد رمضان",
             role: "مطور واجهات أمامية (React.js & Next.js)",
             tagline:
-              "خريج علوم حاسب متخصص في بناء تطبيقات ويب عالية الأداء بـ React 19 و Next.js ولوحات تحكم معقدة ببنية مكونات نظيفة وقابلة لإعادة الاستخدام.",
+              "ببني تطبيقات ويب سريعة ومتجاوبة بـ React و Next.js و TypeScript: متاجر إلكترونية ومنصات عقارات ومنصات ثنائية اللغة (عربي / إنجليزي) بيستخدمها عملاء حقيقيين.",
             availableStatus: "متاح لفرص العمل",
             workMode: "دوام كامل وعن بُعد",
             downloadCV: "تحميل الـ CV",
@@ -641,10 +709,10 @@ i18n
           },
           about: {
             subtitle: "من أنا",
-            title: "هندسة واجهات أمامية متكاملة وقابلة للتوسع",
+            title: "واجهات أمامية سريعة ويُعتمد عليها",
             role: "مطور واجهات أمامية متخصص في React و Next.js",
             description:
-              "خريج علوم حاسب ومطور واجهات أمامية بسجل حافل في بناء تطبيقات ويب تفاعلية وسريعة الاستجابة وعالية الأداء باستخدام React.js و Next.js. متخصص في إنشاء واجهات مستخدم بديهية ولوحات تحكم معقدة مع التركيز التام على بنية المكونات النظيفة والقابلة لإعادة الاستخدام. خبير في إدارة الحالة الحديثة (Zustand, React Query, Redux Toolkit) وصياغة واجهات راقية بـ Tailwind CSS و Material UI، مع خبرة عملية في ربط واجهات برمجة التطبيقات RESTful وتقديم حلول ويب متكاملة تخدم أهداف العمل.",
+              "خريج علوم حاسب ومطور واجهات أمامية ببني تطبيقات ويب حقيقية بـ React.js و Next.js. بحوّل تصميمات Figma لواجهات متجاوبة وسهلة الاستخدام، وبربطها بالـ REST APIs، وبدير البيانات بـ Zustand و TanStack Query. بهتم بالأداء والمكونات النظيفة القابلة لإعادة الاستخدام ودعم العربي والإنجليزي (RTL / LTR). ومن 2022 بدرّس البرمجة و React، ودرّبت أكتر من 150 طالب، وده بيخلي أساسياتي قوية دايماً.",
             stats: {
               expValue: "2+",
               expLabel: "سنوات خبرة عملية",
@@ -701,6 +769,8 @@ i18n
             subtitle: "تطوير منصات برمجية حقيقية، قيادة فرق، وتدريب أجيال جديدة من المطورين.",
             tabWork: "الخبرات المهنية",
             tabTeaching: "التدريس والإرشاد التقني",
+            showMore: "عرض التفاصيل",
+            showLess: "عرض أقل",
             current: "حتى الآن",
             govInitiative: "مبادرة حكومية رسمية (وزارة الاتصالات المصرية)",
             roles: {

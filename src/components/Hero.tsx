@@ -71,13 +71,13 @@ const Hero: React.FC = () => {
 
           {/* Subheading / Role */}
           <div className="mb-4">
-            <span className="inline-block text-lg md:text-2xl font-bold bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 bg-clip-text text-transparent">
+            <span className="inline-block text-lg md:text-2xl font-semibold text-indigo-600 dark:text-indigo-400">
               {t("hero.role")}
             </span>
           </div>
 
           {/* Bio Tagline from CV */}
-          <p className="text-text text-sm md:text-base max-w-xl mb-6 leading-relaxed font-normal">
+          <p className="text-text text-base md:text-lg max-w-xl mb-6 leading-relaxed font-normal">
             {t("hero.tagline")}
           </p>
 
@@ -90,57 +90,33 @@ const Hero: React.FC = () => {
             />
           </div>
 
-          {/* Core Tech Stack Badges */}
-          <div className="flex flex-wrap gap-2 justify-center md:justify-start mb-8">
-            {primaryTechs.map((tech) => (
-              <span
-                key={tech.name}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all duration-300 ease-apple hover:-translate-y-0.5 ${tech.color}`}
-              >
-                {tech.name === "Next.js" ? (
-                  <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 180 180" fill="none">
-                    <mask id="nextjs-pill-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180" style={{ maskType: "alpha" }}>
-                      <circle cx="90" cy="90" r="90" fill="black" />
-                    </mask>
-                    <g mask="url(#nextjs-pill-mask)">
-                      <circle cx="90" cy="90" r="90" fill="currentColor" />
-                      <path d="M149.508 157.52L69.142 54H54V125.97H66.1136V69.3836L139.999 164.845C143.333 162.614 146.509 160.165 149.508 157.52Z" fill="white" />
-                      <rect x="115" y="54" width="12" height="72" fill="white" />
-                    </g>
-                  </svg>
-                ) : (
-                  <i className={`bx ${tech.icon} text-base`} />
-                )}
-                <span>{tech.name}</span>
+          {/* Proof Points: real numbers instead of badge clutter */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 justify-center md:justify-start mb-7 text-sm">
+            {[t("hero.stats.experience"), t("hero.stats.projects"), t("hero.stats.performance")].map((stat, i) => (
+              <span key={stat} className="inline-flex items-center gap-2 text-title font-semibold">
+                {i > 0 && <span className="hidden sm:inline-block w-1 h-1 rounded-full bg-slate-300 dark:bg-white/20" aria-hidden="true" />}
+                <span>{stat}</span>
               </span>
             ))}
           </div>
 
-          {/* Primary Action Buttons with Magnetic Pull */}
-          <div className="flex flex-wrap gap-3.5 justify-center md:justify-start items-center mb-6">
+          {/* Core Stack: one quiet line */}
+          <p className="text-xs text-textLight font-code mb-8 tracking-wide" dir="ltr">
+            {primaryTechs.map((tech) => tech.name).join("  ·  ")}
+          </p>
+
+          {/* Primary Actions */}
+          <div className="flex flex-wrap gap-3 justify-center md:justify-start items-center mb-8">
             <MagneticButton strength={0.3}>
               <Link
                 to="work"
                 smooth={true}
                 offset={-70}
                 duration={500}
-                className="flex items-center gap-2 px-6 h-12 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 ease-apple shadow-md shadow-indigo-500/20 hover:shadow-indigo-500/30 active:scale-95 cursor-pointer"
+                className="flex items-center gap-2 px-6 h-12 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-semibold transition-all duration-300 ease-apple shadow-md shadow-indigo-500/20 hover:shadow-indigo-500/30 active:scale-95 cursor-pointer"
               >
                 <span>{t("hero.exploreWork")}</span>
                 <i className={`bx ${isAr ? "bx-left-arrow-alt" : "bx-right-arrow-alt"} text-lg`} />
-              </Link>
-            </MagneticButton>
-
-            <MagneticButton strength={0.3}>
-              <Link
-                to="contact"
-                smooth={true}
-                offset={-70}
-                duration={500}
-                className="flex items-center gap-2 px-6 h-12 border border-slate-200 dark:border-white/10 hover:border-indigo-500/50 bg-white/50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-title rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 ease-apple active:scale-95 cursor-pointer"
-              >
-                <span>{t("hero.contactMe")}</span>
-                <i className="bx bx-paper-plane text-base" />
               </Link>
             </MagneticButton>
 
@@ -150,68 +126,17 @@ const Hero: React.FC = () => {
                 download="Saeed-Ramadan-Front-End-React-CV.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center gap-2.5 px-6 h-12 border border-indigo-500/40 hover:border-indigo-500 bg-gradient-to-r from-indigo-500/10 via-indigo-500/15 to-purple-500/10 hover:from-indigo-500/20 hover:to-purple-500/20 text-indigo-600 dark:text-indigo-300 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 ease-apple shadow-sm shadow-indigo-500/10 hover:shadow-indigo-500/25 active:scale-95 cursor-pointer"
+                className="group flex items-center gap-2 px-6 h-12 border border-slate-300 dark:border-white/15 hover:border-indigo-500/60 bg-white/60 dark:bg-white/5 text-title rounded-xl text-sm font-semibold transition-all duration-300 ease-apple active:scale-95 cursor-pointer"
               >
-                <i className="bx bx-download text-lg group-hover:-translate-y-0.5 group-hover:scale-110 transition-transform duration-300" />
+                <i className="bx bx-download text-lg group-hover:-translate-y-0.5 transition-transform duration-300" />
                 <span>{t("hero.downloadCV")}</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-code font-bold">
-                  PDF
-                </span>
               </a>
             </MagneticButton>
           </div>
 
-          {/* Quick Direct Copy Bar & Social Links */}
-          <div className="flex flex-wrap items-center gap-2.5 pt-5 border-t border-slate-200/80 dark:border-white/[0.08] justify-center md:justify-start">
-            {/* Direct Calls (01032426483 - Preferred for Calls) */}
-            <button
-              onClick={() => copy("+201032426483")}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-cyan-500/30 text-xs text-textLight hover:text-title hover:border-cyan-500/60 bg-cyan-500/5 transition-colors cursor-pointer group"
-              title="Click to copy 01032426483 (Preferred for Calls)"
-            >
-              <i className="bx bx-phone-call text-cyan-400 group-hover:scale-110 transition-transform" />
-              <span className="font-code text-[11px] font-bold text-title">+201032426483</span>
-              <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-500 dark:text-cyan-400 font-semibold border border-cyan-500/20">
-                {isCopied("+201032426483") ? t("hero.copied") : t("hero.preferredForCalls")}
-              </span>
-            </button>
-
-            {/* WhatsApp (01126488442 - Preferred for WhatsApp) */}
-            <button
-              onClick={() => copy("+201126488442")}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/30 text-xs text-textLight hover:text-title hover:border-emerald-500/60 bg-emerald-500/5 transition-colors cursor-pointer group"
-              title="Click to copy 01126488442 (Preferred for WhatsApp)"
-            >
-              <i className="bx bxl-whatsapp text-emerald-400 group-hover:scale-110 transition-transform text-sm" />
-              <span className="font-code text-[11px] font-bold text-title">+201126488442</span>
-              <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 font-semibold border border-emerald-500/20">
-                {isCopied("+201126488442") ? t("hero.copied") : t("hero.preferredForWhatsApp")}
-              </span>
-            </button>
-
-            {/* Quick Copy Email */}
-            <button
-              onClick={() => copy("saeedramadan82@gmail.com")}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-xs text-textLight hover:text-title hover:border-indigo-500/40 bg-white/40 dark:bg-white/[0.03] transition-colors cursor-pointer"
-              title="Click to copy email"
-            >
-              <i className="bx bx-envelope text-indigo-500" />
-              <span className="font-code text-[11px]">saeedramadan82@gmail.com</span>
-              <span className="text-[10px] text-indigo-400 font-bold ml-1">
-                {isCopied("saeedramadan82@gmail.com") ? t("hero.copied") : t("hero.copyEmail")}
-              </span>
-            </button>
-
-            {/* Social Icons with Magnetic physics */}
-            <div className="flex items-center justify-center gap-2 w-full sm:w-auto sm:ml-auto sm:rtl:ml-0 sm:rtl:mr-auto">
-              <MagneticButton strength={0.4}>
-                <SocialIcon
-                  href="https://wa.me/201126488442"
-                  icon="bxl-whatsapp"
-                  hoverColor="hover:text-emerald-500 hover:border-emerald-500/40"
-                  platform="whatsapp"
-                />
-              </MagneticButton>
+          {/* Quiet contact row: socials + email (phones live in Contact) */}
+          <div className="flex flex-wrap items-center gap-3 justify-center md:justify-start">
+            <div className="flex items-center gap-2">
               <MagneticButton strength={0.4}>
                 <SocialIcon
                   href="https://www.linkedin.com/in/saeed-ramadan/"
@@ -228,7 +153,27 @@ const Hero: React.FC = () => {
                   platform="github"
                 />
               </MagneticButton>
+              <MagneticButton strength={0.4}>
+                <SocialIcon
+                  href="https://wa.me/201126488442"
+                  icon="bxl-whatsapp"
+                  hoverColor="hover:text-emerald-500 hover:border-emerald-500/40"
+                  platform="whatsapp"
+                />
+              </MagneticButton>
             </div>
+
+            <button
+              onClick={() => copy("saeedramadan82@gmail.com")}
+              className="inline-flex items-center gap-2 h-9 px-3 rounded-lg border border-slate-200/80 dark:border-white/[0.08] text-xs text-textLight hover:text-title hover:border-indigo-500/40 transition-colors cursor-pointer"
+              title={t("hero.copyEmail")}
+            >
+              <i className="bx bx-envelope text-base" />
+              <span className="font-code text-[11px]" dir="ltr">saeedramadan82@gmail.com</span>
+              {isCopied("saeedramadan82@gmail.com") && (
+                <span className="text-[10px] text-emerald-500 font-bold">{t("hero.copied")}</span>
+              )}
+            </button>
           </div>
         </motion.div>
 

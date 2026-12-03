@@ -37,7 +37,7 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
           isStart ? "" : "mx-auto"
         }`}
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
+        <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
         <span>{badge}</span>
       </div>
 
@@ -45,7 +45,7 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
       <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-title">
         <ScrambleText text={title} triggerOnHover />{" "}
         {titleHighlight && (
-          <span className="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 bg-clip-text text-transparent">
+          <span className="text-indigo-600 dark:text-indigo-400">
             <ScrambleText text={titleHighlight} triggerOnHover />
           </span>
         )}

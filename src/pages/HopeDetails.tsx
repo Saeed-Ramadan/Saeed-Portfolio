@@ -6,6 +6,7 @@ import { ProjectDetailHeader } from "../components/project-details/ProjectDetail
 import { ProjectLightbox } from "../components/project-details/ProjectLightbox";
 import { useProjectLightbox } from "../hooks/useProjectLightbox";
 import { SpotlightCard } from "../components/common/SpotlightCard";
+import { CaseStudySummary } from "../components/project-details/CaseStudySummary";
 
 // RATIONALE: Redesigned HOPE Platform details page adhering to unified design tokens (bg-body, text-title, SpotlightCard).
 // Preserves all graduation project achievements, sub-modules (Academy & Special Care), metrics, and screenshot gallery.
@@ -170,6 +171,8 @@ const HopeDetails: React.FC = () => {
             </div>
           </SpotlightCard>
         </section>
+
+        <CaseStudySummary projectId="hope" />
 
         {/* ── FEATURES SECTION ── */}
         <section id="hope-features" className="mb-20 scroll-mt-24">

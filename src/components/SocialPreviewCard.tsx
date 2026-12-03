@@ -200,8 +200,8 @@ const SocialPreviewCard: React.FC<SocialPreviewCardProps> = ({
                 </h4>
                 <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed mt-0.5">
                   {isAr
-                    ? "مهندس برمجيات و واجهات أمامية أول"
-                    : "Senior Front-End Architect | React Expert"}
+                    ? "مطور واجهات أمامية | React و Next.js"
+                    : "Front-End Developer | React & Next.js"}
                 </p>
                 <p className="text-[9px] text-slate-400 mt-1">
                   {isAr ? "جامعة سوهاج • سوهاج، مصر" : "Sohag University • Sohag, Egypt"}

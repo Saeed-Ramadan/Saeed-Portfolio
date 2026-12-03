@@ -23,6 +23,12 @@ interface ExperienceItem {
 const Qualification: React.FC = () => {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<"all" | "work" | "teaching">("all");
+  // Cards start compact (2 bullets, 5 tags) so the timeline scans fast, especially on mobile.
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const PREVIEW_BULLETS = 2;
+  const PREVIEW_TAGS = 5;
+  const toggleExpanded = (id: string) =>
+    setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
 
   const experiences: ExperienceItem[] = [
     {
@@ -120,7 +126,7 @@ const Qualification: React.FC = () => {
         "CS Fundamentals",
         "Problem Solving",
         "Programming Logic",
-        "100+ Students",
+        "150+ Students",
         "Mentorship",
       ],
       isCurrent: false,
@@ -297,8 +303,8 @@ const Qualification: React.FC = () => {
                   </div>
 
                   {/* Bullet points from CV */}
-                  <ul className="space-y-2 mb-5">
-                    {exp.bullets.map((bullet, bIdx) => (
+                  <ul className="space-y-2 mb-3">
+                    {(expanded[exp.id] ? exp.bullets : exp.bullets.slice(0, PREVIEW_BULLETS)).map((bullet, bIdx) => (
                       <li
                         key={bIdx}
                         className="text-xs md:text-sm text-text flex items-start gap-2.5 leading-relaxed"
@@ -309,9 +315,25 @@ const Qualification: React.FC = () => {
                     ))}
                   </ul>
 
+                  {(exp.bullets.length > PREVIEW_BULLETS || exp.techTags.length > PREVIEW_TAGS) && (
+                    <button
+                      type="button"
+                      onClick={() => toggleExpanded(exp.id)}
+                      aria-expanded={!!expanded[exp.id]}
+                      className="mb-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-500 hover:text-indigo-400 transition-colors cursor-pointer"
+                    >
+                      <span>
+                        {expanded[exp.id]
+                          ? t("qualification.showLess")
+                          : t("qualification.showMore")}
+                      </span>
+                      <i className={`bx ${expanded[exp.id] ? "bx-chevron-up" : "bx-chevron-down"} text-base`} />
+                    </button>
+                  )}
+
                   {/* Technology Tags */}
                   <div className="flex flex-wrap gap-1.5 pt-4 border-t border-slate-200/80 dark:border-white/[0.08]">
-                    {exp.techTags.map((tech) => (
+                    {(expanded[exp.id] ? exp.techTags : exp.techTags.slice(0, PREVIEW_TAGS)).map((tech) => (
                       <span
                         key={tech}
                         className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.04] text-textLight border border-slate-200/60 dark:border-white/[0.06]"

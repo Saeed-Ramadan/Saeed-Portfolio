@@ -6,6 +6,7 @@ import { ProjectDetailHeader } from "../components/project-details/ProjectDetail
 import { ProjectLightbox } from "../components/project-details/ProjectLightbox";
 import { useProjectLightbox } from "../hooks/useProjectLightbox";
 import { SpotlightCard } from "../components/common/SpotlightCard";
+import { CaseStudySummary } from "../components/project-details/CaseStudySummary";
 
 // RATIONALE: Redesigned Bynona Details page adhering to the unified portfolio design tokens (bg-body, text-title, SpotlightCard).
 // Preserves e-commerce specifications, tiered pricing architecture, state management docs, and the complete 20+ interface screenshot gallery.
@@ -110,6 +111,8 @@ const BynonaDetails: React.FC = () => {
             </div>
           </motion.div>
         </section>
+
+        <CaseStudySummary projectId="bymona" />
 
         {/* ── KEY ARCHITECTURE & FEATURES ── */}
         <section className="mb-20">

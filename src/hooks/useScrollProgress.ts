@@ -8,9 +8,9 @@ interface SectionInfo {
 const SECTIONS: SectionInfo[] = [
   { id: "home", nameKey: "nav.home" },
   { id: "about", nameKey: "nav.about" },
+  { id: "work", nameKey: "nav.portfolio" },
   { id: "qualification", nameKey: "nav.qualification" },
   { id: "skills", nameKey: "nav.skills" },
-  { id: "work", nameKey: "nav.portfolio" },
   { id: "leadership", nameKey: "nav.leadership" },
   { id: "education", nameKey: "nav.qualification" },
   { id: "contact", nameKey: "nav.contact" },

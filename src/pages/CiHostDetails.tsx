@@ -6,6 +6,7 @@ import { ProjectDetailHeader } from "../components/project-details/ProjectDetail
 import { ProjectLightbox } from "../components/project-details/ProjectLightbox";
 import { useProjectLightbox } from "../hooks/useProjectLightbox";
 import { SpotlightCard } from "../components/common/SpotlightCard";
+import { CaseStudySummary } from "../components/project-details/CaseStudySummary";
 
 // RATIONALE: Dedicated CiHost Hospitality Cloud showcase page engineered for Modern Digital Solutions.
 // Implements unified portfolio tokens (bg-body, text-title, SpotlightCard), deep bilingual localization (AR/EN),
@@ -252,6 +253,8 @@ const CiHostDetails: React.FC = () => {
             </div>
           </SpotlightCard>
         </section>
+
+        <CaseStudySummary projectId="cihost" />
 
         {/* ── CORE SYSTEM MODULES & FEATURES ── */}
         <section id="cihost-features" className="mb-20 scroll-mt-24">

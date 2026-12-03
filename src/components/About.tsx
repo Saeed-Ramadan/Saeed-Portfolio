@@ -81,7 +81,7 @@ const About: React.FC = () => {
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold mb-5">
                   <i className="bx bx-terminal text-sm" />
-                  <span>Front-End Architecture</span>
+                  <span>Front-End Development</span>
                 </div>
 
                 <h3 className="text-xl md:text-2xl font-bold text-title mb-4 leading-snug">
@@ -97,7 +97,7 @@ const About: React.FC = () => {
               <div className="pt-6 border-t border-slate-200/80 dark:border-white/[0.08] flex items-center gap-3 text-xs text-textLight">
                 <i className="bx bx-check-shield text-indigo-500 text-lg shrink-0" />
                 <span>
-                  Adheres strictly to Spec-Driven Development (SDD), Type Safety, and Responsive Design.
+                  TypeScript-first, mobile-first, and tested on real devices before shipping.
                 </span>
               </div>
             </SpotlightCard>

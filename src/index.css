@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -16,6 +16,7 @@
   --body-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --arabic-font: "Tajawal", -apple-system, BlinkMacSystemFont, sans-serif;
   --code-font: "JetBrains Mono", monospace;
+  --display-font: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -66,6 +67,14 @@
     color: var(--title-color);
     @apply font-bold tracking-tight;
   }
+
+  /* Distinct display face for English headings; Arabic keeps Tajawal via .font-arabic */
+  html[lang^="en"] h1,
+  html[lang^="en"] h2,
+  html[lang^="en"] h3 {
+    font-family: var(--display-font);
+    letter-spacing: -0.02em;
+  }
 }
 
 /* Subtle Linear-style Ambient Lighting */
@@ -76,7 +85,7 @@
   transform: translateX(-50%);
   width: 900px;
   height: 450px;
-  background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.05) 45%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.10) 0%, rgba(99, 102, 241, 0.03) 45%, transparent 70%);
   filter: blur(80px);
   pointer-events: none;
   z-index: 0;

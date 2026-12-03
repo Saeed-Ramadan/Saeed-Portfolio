@@ -95,7 +95,7 @@ const Portfolio: React.FC = () => {
                         decoding="async"
                         className="w-full h-full object-cover object-top transition-transform duration-700 ease-apple group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent opacity-50" />
 
                       {/* Top Chips: Category & Affiliation */}
                       <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-10 pointer-events-none">
@@ -103,20 +103,6 @@ const Portfolio: React.FC = () => {
                           {project.theme.label}
                         </span>
 
-                        <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-bold backdrop-blur-md border ${
-                            project.affiliation.type === "company"
-                              ? "bg-indigo-950/85 text-indigo-300 border-indigo-500/30"
-                              : project.affiliation.type === "grad"
-                              ? "bg-teal-950/85 text-teal-300 border-teal-500/30"
-                              : project.affiliation.type === "freelance"
-                              ? "bg-purple-950/85 text-purple-300 border-purple-500/30"
-                              : "bg-slate-900/85 text-amber-300 border-amber-500/30"
-                          }`}
-                        >
-                          <i className={`bx ${project.affiliation.icon} text-xs`} />
-                          <span>{t(project.affiliation.badgeKey)}</span>
-                        </span>
                       </div>
                     </div>
 

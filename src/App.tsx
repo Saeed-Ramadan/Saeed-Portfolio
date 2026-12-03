@@ -17,8 +17,11 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 // RATIONALE: The intro loader is a first-impression moment, not a gate. Recruiters who deep-link to a
 // project, come back in the same session, or prefer reduced motion go straight to the content.
 const LOADER_SEEN_KEY = "sr-loader-seen";
+// Set to true to bring the cinematic intro back. Off by default: recruiters should land on content instantly.
+const ENABLE_INTRO_LOADER = false;
 
 const shouldShowIntroLoader = (): boolean => {
+  if (!ENABLE_INTRO_LOADER) return false;
   if (typeof window === "undefined") return false;
   if (window.location.pathname !== "/") return false;
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;

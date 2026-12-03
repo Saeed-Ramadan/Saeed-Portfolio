@@ -17,12 +17,10 @@ const Header: React.FC = () => {
   };
 
   const navLinks = [
-    { to: "home", label: t("nav.home"), icon: "bx-home-alt" },
     { to: "about", label: t("nav.about"), icon: "bx-user" },
+    { to: "work", label: t("nav.portfolio"), icon: "bx-folder" },
     { to: "qualification", label: t("nav.qualification"), icon: "bx-briefcase-alt-2" },
     { to: "skills", label: t("nav.skills"), icon: "bx-code-alt" },
-    { to: "work", label: t("nav.portfolio"), icon: "bx-folder" },
-    { to: "leadership", label: t("nav.leadership"), icon: "bx-award" },
     { to: "contact", label: t("nav.contact"), icon: "bx-envelope" },
   ];
 

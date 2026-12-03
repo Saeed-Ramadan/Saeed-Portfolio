@@ -19,9 +19,9 @@ const Home: React.FC = () => {
       <main className="main overflow-hidden relative z-10">
         <Hero />
         <About />
+        <Portfolio />
         <Qualification />
         <Skills />
-        <Portfolio />
         <Leadership />
         <Education />
         <Contact />
